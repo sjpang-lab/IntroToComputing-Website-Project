@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+    <title>ChronaX</title>
+    <link rel="icon" type="image/x-icon" href="images/favicon.png" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="keywords" content="HTML, CSS, JavaScript, login, dashboard" />
+    <meta name="description" content="A sample website for school purposes" />
+    <meta name="author" content="Your Name" />
+
+    <link rel="stylesheet" type="text/css" href="style.css" />
+
+    <!--inline CSS -->
+    <style type="text/css">
+        #footer p {
+            font-family: Verdana, sans-serif;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+        .statheader {
+            text-transform: uppercase;
+        }
+        body.authed #topnav {
+            background-color: #333;
+        }
+    </style>
+
+    <script type="text/javascript" src="script.js" defer="defer"></script>
+</head>
+
+<body>
+
+    <!-- one background video, its file changes per page -->
+    <video autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline" id="bgVideo"></video>
+
+    <!-- shared sidebar (hidden, the top menu replaces it) -->
+    <button id="openmenubutton" onclick="ToggleMenu()">&#9776; Menu</button>
+
+    <div id="sidebar">
+        <button id="menubutton" onclick="ToggleMenu()">&#9776; Menu</button>
+
+        <div class="logorow">
+            <img src="images/logo.png" alt="logo" />
+            <img src="images/logoceit.png" alt="CEIT logo" />
+        </div>
+
+        <a href="#dashboard" data-page="dashboard">Dashboard</a>
+        <a href="#user" data-page="user">User</a>
+        <a href="#organizer" data-page="organizer">Organizer</a>
+        <a href="#about" data-page="about">About</a>
+        <a href="#" onclick="logout(); return false;">Logout</a>
+    </div>
+
+    <!-- top menu with dropdown (only visible when logged in) -->
+    <ul id="topnav">
+        <li class="logos">
+            <img src="images/logo.png" alt="logo" />
+            <img src="images/logoceit.png" alt="CEIT logo" />
+        </li>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#user">User</a></li>
+        <li><a href="#organizer">Organizer</a></li>
+        <li><a href="#about">About</a></li>
+        <li class="right"><a href="#" onclick="logout(); return false;">Logout</a></li>
+    </ul>
+
+    <!-- ================= WELCOME ================= -->
+    <div class="page" id="page-welcome">
+        <div class="CenterWrapper">
+            <div class="Welcome">
+                <h1>Welcome to ChronaX</h1>
+                <p>ChronaX is a platform to level up your academic game .</p>
+                <h4>What do you wanna do?</h4>
+                <p>
+                    <a href="#login" class="button">Log In</a>
+                    <a href="#signup" class="button">Sign Up</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= LOGIN ================= -->
+    <div class="page" id="page-login">
+        <div class="CenterWrapper">
+            <div class="CenterContent">
+                <h1 style="color: white;">Welcome Back!</h1>
+            </div>
+            <div class="Login">
+                <h2>Login</h2>
+                <input type="text" id="loginUser" placeholder="Login" />
+                <input type="password" id="loginPass" placeholder="Password" />
+                <button onclick="login()">Login</button>
+                <p>Don't have an account? <a href="#signup">Sign up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SIGN UP ================= -->
+    <div class="page" id="page-signup">
+        <div class="CenterWrapper">
+            <div class="CenterContent">
+                <h1 style="color: white;">Join Us!</h1>
+            </div>
+            <div class="Signup">
+                <h2>Create account</h2>
+                <input type="text" id="NewUsername" placeholder="Username" />
+                <input type="password" id="NewPassword" placeholder="Password" />
+                <button onclick="signup()">Sign up</button>
+                <p>Already have an account? <a href="#login">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= DASHBOARD ================= -->
+    <div class="page" id="page-dashboard">
+        <div class="CenterWrapper">
+            <h1>Dashboard</h1>
+            <h2 id="username"></h2>
+
+            <div class="statsgrid">
+                <div class="statbox">
+                    <div class="statheader">Showcase</div>
+                    <div class="statbody">
+                        <p class="showcaseLabel">Current Task</p>
+                        <h3 id="taskshowcase">Name of task</h3>
+                        <div class="progressbarbg">
+                            <div class="progressbarfill" style="width: 0%;"></div>
+                        </div>
+                        <p class="percent">0% complete</p>
+                    </div>
+                </div>
+
+                <div class="statbox">
+                    <div class="statheader">Titles &amp; Achievements</div>
+                    <div class="statbody">
+                        <div class="levelrow">
+                            <span>Level</span>
+                            <span class="levelvalue">1</span>
+                        </div>
+                    </div>
+                    <div class="progressbarbg">
+                        <div class="progressbarfill" style="width: 0%;"></div>
+                    </div>
+                    <p class="showcaseLabel" style="margin-top: 20px;">Titles</p>
+                    <h3>Task Novice</h3>
+                </div>
+            </div>
+
+            <div class="statbox" id="bottomcard">
+                <div class="statheader">Card title</div>
+                <div class="statbody">
+                    <p>Blank</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= USER ================= -->
+    <div class="page" id="page-user">
+        <div class="CenterWrapper top">
+            <h1>User Information</h1>
+        </div>
+    </div>
+
+    <!-- ================= ORGANIZER ================= -->
+    <div class="page" id="page-organizer">
+        <div class="CenterWrapper top">
+            <h1>Organizer</h1>
+        </div>
+    </div>
+
+    <!-- ================= ABOUT ================= -->
+    <div class="page" id="page-about">
+        <div class="CenterWrapper top">
+            <div class="CenterContent">
+                <h1>About Us</h1>
+            </div>
+
+            <h2>Tell me how i can improve!</h2>
+            <form class="ContactForm" action="#" method="post" onsubmit="sendMessage(event)">
+            <label for="contactName">Name</label>
+            <input type="text" id="contactName" name="name" required="required" />
+
+            <label for="contactEmail">Email</label>
+            <input type="email" id="contactEmail" name="email" required="required" />
+
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" name="message" rows="5" required="required"></textarea>
+
+            <button type="submit">Send message</button>
+        </form>
+
+            <div class="howto">
+                <h2>How To Features</h2>
+
+                <h3>1. Tooltip</h3>
+                <p>Hover over <span class="tooltip">this text<span class="tooltiptext">This is a tooltip!</span></span> to see it.</p>
+
+                <h3>2. Toggle Switch</h3>
+                <p>Notifications:
+                    <label class="switch"><input type="checkbox" /><span class="slider"></span></label>
+                </p>
+
+                <h3>3. Loader</h3>
+                <div class="loader"></div>
+
+                <h3>4. Accordion</h3>
+                <button type="button" class="accordion" onclick="togglePanel(this)">About this website</button>
+                <div class="panel"><p>A sample website for school purposes with a login, sign up and task dashboard.</p></div>
+                <button type="button" class="accordion" onclick="togglePanel(this)">What can I do here?</button>
+                <div class="panel"><p>Log in, check your dashboard, level and titles, and move between pages with the top menu.</p></div>
+
+                <h3>5. Modal Box</h3>
+                <button type="button" class="accordion" onclick="openModal()">Open the modal</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ================= WRONG PASSWORD ================= -->
+    <div class="page" id="page-roll">
+        <video id="rollVideo" src="videos/roll.mp4" controls="controls" playsinline="playsinline"></video>
+    </div>
+
+    <!-- modal box -->
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3>Modal Box</h3>
+            <p>This is a popup box. Click the X or outside the box to close it.</p>
+        </div>
+    </div>
+
+    <!-- footer -->
+    <div id="footer">
+        <p>&copy; 2026 ChronaX</p>
+    </div>
+
+</body>
+</html> 
