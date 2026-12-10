@@ -49,7 +49,6 @@
 
         <a href="#dashboard" data-page="dashboard">Dashboard</a>
         <a href="#user" data-page="user">User</a>
-        <a href="#organizer" data-page="organizer">Organizer</a>
         <a href="#about" data-page="about">About</a>
         <a href="#" onclick="logout(); return false;">Logout</a>
     </div>
@@ -62,7 +61,6 @@
         </li>
         <li><a href="#dashboard">Dashboard</a></li>
         <li><a href="#user">User</a></li>
-        <li><a href="#organizer">Organizer</a></li>
         <li><a href="#about">About</a></li>
         <li class="right"><a href="#" onclick="logout(); return false;">Logout</a></li>
     </ul>
@@ -118,18 +116,25 @@
     <div class="page" id="page-dashboard">
         <div class="CenterWrapper">
             <h1>Dashboard</h1>
-            <h2 id="username"></h2>
+            <div class="welcomerow">
+                <div class="avatarwrap">
+                    <div id="avatar" class="avatar"></div>
+                    <input type="file" id="avatarInput" accept="image/*" style="display: none;" />
+                    <button type="button" id="avatarBtn">Change photo</button>
+                </div>
+                <h2 id="username"></h2>
+            </div>
 
             <div class="statsgrid">
                 <div class="statbox">
                     <div class="statheader">Showcase</div>
                     <div class="statbody">
                         <p class="showcaseLabel">Current Task</p>
-                        <h3 id="taskshowcase">Name of task</h3>
+                        <h3 id="taskshowcase">No tasks yet</h3>
                         <div class="progressbarbg">
-                            <div class="progressbarfill" style="width: 0%;"></div>
+                            <div class="progressbarfill" id="taskFill" style="width: 0%;"></div>
                         </div>
-                        <p class="percent">0% complete</p>
+                        <p class="percent" id="taskPercent">0% complete</p>
                     </div>
                 </div>
 
@@ -138,21 +143,24 @@
                     <div class="statbody">
                         <div class="levelrow">
                             <span>Level</span>
-                            <span class="levelvalue">1</span>
+                            <span class="levelvalue" id="levelValue">1</span>
                         </div>
                     </div>
                     <div class="progressbarbg">
-                        <div class="progressbarfill" style="width: 0%;"></div>
+                        <div class="progressbarfill" id="xpFill" style="width: 0%;"></div>
                     </div>
+                    <p class="percent" id="xpText">0 / 100 XP</p>
                     <p class="showcaseLabel" style="margin-top: 20px;">Titles</p>
-                    <h3>Task Novice</h3>
+                    <h3 id="titleName">Task Novice</h3>
                 </div>
             </div>
 
             <div class="statbox" id="bottomcard">
-                <div class="statheader">Card title</div>
+                <div class="statheader">Tasks</div>
                 <div class="statbody">
-                    <p>Blank</p>
+                    <input type="text" id="taskInput" placeholder="New task" />
+                    <button type="button" id="addTaskBtn">Add</button>
+                    <ul id="taskList"></ul>
                 </div>
             </div>
         </div>
@@ -163,13 +171,26 @@
         <div class="CenterWrapper top">
             <h1>User Information</h1>
         </div>
-    </div>
 
-    <!-- ================= ORGANIZER ================= -->
-    <div class="page" id="page-organizer">
-        <div class="CenterWrapper top">
-            <h1>Organizer</h1>
-        </div>
+                    <div class="statbox profilecard">
+                <div class="statheader">Profile</div>
+                <div class="statbody">
+                    <h3 id="pfName">guest</h3>
+                    <div class="levelrow">
+                        <span>Level</span>
+                        <span class="levelvalue" id="pfLevel">1</span>
+                    </div>
+                    <div class="progressbarbg">
+                        <div class="progressbarfill" id="pfXpFill" style="width: 0%;"></div>
+                    </div>
+                    <p class="percent" id="pfXp">0 / 100 XP</p>
+                    <p class="showcaseLabel" style="margin-top: 20px;">Title</p>
+                    <h3 id="pfTitle">UNAWAKENED</h3>
+                    <p class="showcaseLabel">Tasks finished</p>
+                    <h3 id="pfDone">0 of 0</h3>
+                </div>
+            </div>
+
     </div>
 
     <!-- ================= ABOUT ================= -->
@@ -240,4 +261,4 @@
     </div>
 
 </body>
-</html> 
+</html>
